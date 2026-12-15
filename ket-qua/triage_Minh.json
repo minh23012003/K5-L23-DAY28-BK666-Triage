@@ -1,0 +1,52 @@
+[
+  {
+    "ep": "02-id-L1212-22",
+    "root_cause": "MDL",
+    "evidence": "Nhãn 1212 đứng yên (dịch 0.0 m từ f21 sang f22) và kích thước giữ 4.4x1.8 m, nhưng ID v2 đổi từ 20092 sang 20075; cùng frame đó 20092 nhảy sang xe bên cạnh (nhãn 1177, cách khoảng 4 m), tức v2 tráo ID giữa 2 xe. v1 giữ một ID 20100 ở mọi frame khớp từ f18 đến f22. Đã xét SNS vì điểm giảm còn 22 ở 37 m, nhưng v2 vẫn bắt đúng xe với IoU 0.87 nên không phải thiếu điểm; cách khoảng đứt 5 frame nên không phải PRC."
+  },
+  {
+    "ep": "03-id-P20027-8",
+    "root_cause": "MDL",
+    "evidence": "Track v2 20027 nhảy ngang 3.1 m từ xe nhãn 1136 sang xe nhãn 1131 tại f8, đồng thời 20028 nhảy chiều ngược lại. Hai nhãn chỉ dịch 0.1 m ở bước này, và v1 giữ đúng 20027 và 20028 cho từng xe. Xe cách 6.8 m với 1590 điểm nên loại SNS; cách khoảng đứt 3 frame, không có bỏ sót hàng loạt (3/19 nhãn) nên loại PRC."
+  },
+  {
+    "ep": "01-id-L1324-38",
+    "root_cause": "LBL",
+    "evidence": "Nhãn 1324 nhảy 7.6 m từ f37 sang f38 trong khi các bước trước chỉ 3.5-3.9 m, chiều dài đổi từ 1.35 lên 2.30 m; nhãn 1329 đổi ngược lại cùng frame. Nếu đổi chéo ID hai nhãn từ f38 thì tổng sai lệch chuyển động giảm từ 7.7 m xuống 0.5 m, nên nhãn bị hoán ID. Track v2 20210 đi đều 4.0 m ở bước này, và v1 cũng báo đổi ID đúng frame đó (1/1), nên lỗi không riêng của v2."
+  },
+  {
+    "ep": "01-id-P20122-26",
+    "root_cause": "MDL",
+    "evidence": "Track v2 20122 nhảy 20.5 m từ xe nhãn 1228 sang xe nhãn 1106 tại f26, trong khi các bước khác là 12-17 m; cùng lúc 20007 nhảy chiều ngược lại. Nhãn 1106 đi đều 12.4-13.3 m mỗi frame, v1 giữ 20007 và 20121 cho từng xe. Xe có 78 điểm, khớp IoU 0.81 nên không phải thiếu điểm; sequence không có khoảng đứt."
+  },
+  {
+    "ep": "05-id-P20369-40",
+    "root_cause": "LBL",
+    "evidence": "Ở f39-f40 có 2 nhãn 1471 (class 1) và 1490 (class 2) chồng lên cùng một xe, IoU trung bình 0.96, cùng 505 điểm tại f40. Vì trùng nhãn nên cặp khớp đổi qua lại dù xe chỉ có một; v1 cũng đổi ID y hệt ở f40 (20360 và 20371). Track nhãn 1471 còn lẫn 2 xe: cao 1.4 m ở f36-f38 rồi 2.3 m từ f39. Chưa loại hẳn phần lỗi của mô hình vì v2 cũng sinh 2 hộp trùng; phép đo phân biệt: xóa nhãn trùng rồi đếm lại IDSW."
+  },
+  {
+    "ep": "04-id-L1226-16",
+    "root_cause": "MDL",
+    "evidence": "Nhãn 1226 chỉ dịch 0.1 m từ f15 sang f16 nhưng ID v2 đổi từ 20108 sang 20072; track 20072 nhảy 9.8 m và 20108 nhảy 5.7 m vì bị tráo với xe nhãn 1190. v1 giữ một ID 20118 từ f14 đến f20. Hộp có 66 điểm ở 42.6 m, nhiều hơn 41 điểm ở frame trước, nên loại SNS; cách khoảng đứt 9 frame nên loại PRC."
+  },
+  {
+    "ep": "04-miss-L1240-21",
+    "root_cause": "SNS",
+    "evidence": "Hộp nhãn có 0 điểm ở cả 4 frame f21-f24 dù tại f21 xe chỉ cách 5 m; ngay trước đó f20 có 1761 điểm và f25 có lại 44 điểm. Trong f10-f24 cung 30-90 độ quanh xe thu không có điểm BEV nào, số nhãn 0 điểm là 21 ở f21 và 28 ở f24 rồi về 0 ở f25. v1 cũng bỏ sót 4/4 frame. Nhãn đi đều (lệch tối đa 0.9 m) nên loại LBL; khoảng đứt gần nhất cách 14 frame nên loại PRC."
+  },
+  {
+    "ep": "01-miss-L1292-26",
+    "root_cause": "MDL",
+    "evidence": "Người đi bộ có 107 và 214 điểm ở f27-f28, cách 10-15 m, nhưng v2 bỏ sót 5/5 frame còn v1 bắt được 4/5. Đây là lỗi theo class: với hộp class 5 có ít nhất 40 điểm và gần hơn 30 m, v1 bắt 164/171 còn v2 chỉ 46/171. Riêng f30 chỉ còn 2 điểm và v1 cũng sót, nên frame này có thể do SNS."
+  },
+  {
+    "ep": "03-miss-L1265-22",
+    "root_cause": "PRC",
+    "evidence": "Episode bắt đầu 1 frame sau khi nối lại khoảng đứt (trước f21). Tại f22 có 33/35 nhãn bị sót ở cả v1 và v2. Đem nhãn f22 so với dự đoán f23 thì khớp 30/35, so với đúng f22 chỉ 2/35; đặt nhãn f22 lên LiDAR f23 có 15 hộp chứa từ 3 điểm, trên LiDAR f22 chỉ 9. Nhãn vì vậy lệch 1 frame, kéo dài tới f30. Nhãn 1265 còn nhảy 11.5 m từ f21 sang f22 rồi chỉ 0.4-0.6 m, khớp với lệch frame chứ không phải lỗi riêng của một track."
+  },
+  {
+    "ep": "05-fp-P20128-12",
+    "root_cause": "LBL",
+    "evidence": "Hộp v2 nằm trên vật thật nhưng không có nhãn: 1023 điểm ở f12 cách 19 m, còn 31-69 điểm ở f14-f15, score 0.93. Vật đi đều khoảng 12.4-12.9 m mỗi frame và v1 cũng có hộp ở đúng chỗ 3/3 frame. Nhãn gần nhất cách 5.2-6.8 m tùy frame và không chồng lên hộp (IoU 0), nên đây là nhãn thiếu. Không thao tác nào trong fixes.csv thêm được nhãn, cần đưa vào khuyến nghị."
+  }
+]
