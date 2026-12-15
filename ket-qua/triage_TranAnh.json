@@ -1,0 +1,52 @@
+[
+  {
+    "ep": "03-id-L1131-8",
+    "root_cause": "MDL",
+    "evidence": "Frame 8: nhãn L1131 có 1598 điểm LiDAR, cách 6.75 m, IoU cặp khớp 0.922. ID dự đoán đổi từ 20028 ở frame 7 sang 20027 ở frame 8; cả hai frame vẫn bám cùng track nhãn, với IoU lần lượt 0.885 và 0.922. Trong cửa sổ lân cận, nhãn chỉ nhảy hướng tối đa 1.2 độ, nhảy diện tích đáy 0.73 m²; frame 7 và 9 có 1444 và 1552 điểm. Không sát khoảng đứt. Bằng chứng nghiêng về lỗi duy trì ID của mô hình khi vật thể vẫn được quan sát rõ."
+  },
+  {
+    "ep": "02-id-L1298-37",
+    "root_cause": "MDL",
+    "evidence": "L1298 khớp ID 20182 ở frame 32–34, không khớp ở frame 35–36, rồi khớp ID 20195 từ frame 37. Tại frame 37 có 443 điểm LiDAR, cách 8.27 m, IoU 0.838; ở hai frame mất khớp 35–36 vẫn có 112 và 224 điểm. Không sát khoảng đứt; góc lệch nhãn–dự đoán khi tái khớp khoảng 0.8 độ. Nghiêng về mô hình mất track rồi cấp ID mới sau 2 frame không khớp. Đây là đổi ID so với lần khớp trước ở frame 34, không phải đổi giữa hai frame liên tiếp đều khớp."
+  },
+  {
+    "ep": "02-yaw-L1142-6",
+    "root_cause": "MDL",
+    "evidence": "Tạm chọn MDL, cần phản biện hướng đầu vật thể. Frame 6 có 37 điểm LiDAR, cách 30.85 m, IoU 0.797; hai hộp cùng class 4 và kích thước gần nhau: nhãn 2.30×0.83×1.54 m, dự đoán 2.38×0.79×1.57 m. Hướng nhãn khoảng 3.25 rad, dự đoán 0.16 rad, lệch góc quấn khoảng 177.2 độ, trong khi nhãn chỉ nhảy tối đa 8.7 độ trong cửa sổ lân cận. Dấu hiệu phù hợp lỗi đảo hướng dự đoán. Tuy nhiên track nhãn chỉ dài 4 frame, tốc độ đã bù ego 0.282 m/s và số điểm hạn chế, nên chưa xác nhận được hướng đầu thật từ chuyển động. Giả thuyết còn lại là SNS gây mơ hồ trước–sau hoặc LBL gán ngược hướng. Cần kiểm tra bất đối xứng cụm điểm và quan sát dài hơn để phân biệt; IoU cao không xác nhận hướng đầu đúng."
+  },
+  {
+    "ep": "01-id-P20260-56",
+    "root_cause": "LBL",
+    "evidence": "P20260 khớp L1385 ở frame 55, L1404 ở frame 56–57, rồi L1434 ở frame 58. Kiểm tra nhãn cho thấy L1385 và L1404 ở frame 55 chồng nhau với IoU 0.939, tâm cách 0.061 m; ở frame 56, L1404 và L1434 có IoU 0.924, tâm cách 0.077 m. Tại frame 58 hai nhãn này vẫn có IoU 0.935. Các nhãn trùng vùng mang class 1 và 2. Episode có trung vị 107 điểm LiDAR, không có khoảng đứt trong sequence. Nghiêng về nhãn trùng vật thể và ID/class không nhất quán làm phép khớp một–một đổi ID nhãn, thay vì quy mọi lần đổi cho tracker. Cần hợp nhất/soát danh tính theo dữ liệu trước khi đánh giá lại IDSW."
+  },
+  {
+    "ep": "05-cls-L1471-39",
+    "root_cause": "LBL",
+    "evidence": "Frame 39: L1471 mang class 1 nhưng khớp P20369 class 2, IoU 0.706, có 387 điểm LiDAR ở 25.43 m. Cùng frame tồn tại L1490 class 2 chồng với L1471, IoU giữa hai nhãn 0.943 và tâm chỉ cách 0.092 m; ở frame 40 IoU giữa hai nhãn là 0.970. Track L1471 cũng đổi class 1→2→1 qua các frame 42–45. Bằng chứng nghiêng về nhãn trùng và class không nhất quán khiến kết quả cls phụ thuộc cặp khớp. Chưa kết luận class đúng là 1 hay 2 chỉ từ dự đoán; cần soát vật thể thực để giữ một nhãn nhất quán."
+  },
+  {
+    "ep": "04-size-L1200-7",
+    "root_cause": "MDL",
+    "evidence": "Frame 7: nhãn class 3 có kích thước 6.40×2.69×3.29 m, dự đoán cùng class dài 3.86 m, IoU 0.579; chiều dài dự đoán thấp hơn nhãn khoảng 39.7%. Có 787 điểm LiDAR theo support ở khoảng cách 25.11 m. Đo trên tập điểm BEV hiển thị cho thấy 65 điểm trong hộp nhãn, trải khoảng 6.01 m theo trục dọc hộp; chỉ 40 điểm nằm trong hộp dự đoán, còn 25 điểm trong nhãn nằm ngoài dự đoán. Cụm điểm hỗ trợ chiều dài nhãn hơn dự đoán, nên nghiêng về MDL dự đoán hộp quá ngắn. Đây là số điểm BEV hiển thị, khác số điểm support. Dù sát khoảng đứt ở frame 7, chỉ riêng vị trí gần gap chưa đủ gán PRC. Track nhãn chỉ có 1 frame nên cần phản biện thêm nếu muốn kết luận độ ổn định theo thời gian."
+  },
+  {
+    "ep": "04-miss-L1212-10",
+    "root_cause": "SNS",
+    "evidence": "Tạm chọn SNS. L1212 mất khớp cả 3 frame 10–12, số điểm support đều bằng 0, khoảng cách lần lượt 23.70, 45.77 và 69.95 m. Tập điểm BEV cũng không có điểm trong hộp hoặc vùng mở rộng thêm 2 m mỗi phía. Bất thường xuất hiện trên nhiều track cùng vùng: ở frame 9 có 0/12 nhãn với y>5 m bị 0 điểm, sang frame 10 là 14/14 và frame 11 là 13/13. Vì vậy chưa có cơ sở quy riêng track này thành nhãn ma hoặc lỗi mô hình; dấu hiệu nghiêng về mất khả năng quan sát một vùng cảm biến. Giả thuyết khác là PRC do lọc/cắt hoặc đồng bộ sai dữ liệu của vùng đó. Cần kiểm tra log LiDAR, vùng phủ và timestamp gốc để phân biệt, không sửa/xóa nhãn chỉ vì 0 điểm."
+  },
+  {
+    "ep": "03-fp-P20173-22",
+    "root_cause": "PRC",
+    "evidence": "P20173 không khớp nhãn suốt frame 22–25, trung vị 22.5 điểm LiDAR, nhỏ nhất 8 điểm, khoảng cách trung vị 42.35 m. Episode sát khoảng đứt trước frame 21 và chồng khoảng frame với 93 episode khác. Trên toàn sequence, nhãn không khớp tăng từ 5/53 ở frame 21 lên 33/35 ở frame 22, rồi 23/24 ở frame 23. Tại frame 21, nhãn L1258 và hộp dự đoán gần nhất lệch tâm khoảng (0.09, -0.06) m; frame 22, P20173 lệch so với L1258 khoảng (-2.67, 2.78) m. Sự suy giảm đồng thời sau gap và lệch vị trí kéo dài phù hợp lỗi quy trình đồng bộ/biến đổi tọa độ hơn lỗi đơn lẻ của detector. Cần kiểm timestamp và phép biến đổi ego quanh frame 21–22 để xác định cơ chế chính xác; chưa khẳng định có độ trễ cố định 1 frame."
+  },
+  {
+    "ep": "04-miss-L1187-10",
+    "root_cause": "SNS",
+    "evidence": "Tạm chọn SNS. L1187 có 198 và 180 điểm LiDAR tại frame 8–9, với IoU khớp 0.915 và 0.900; từ frame 10 đến 22, support của track bằng 0. Episode gồm 11 frame miss trong khoảng này, không gồm frame 20–21 vì vẫn có dự đoán khớp ở hai frame đó. Trung vị khoảng cách episode 47.24 m, nhãn chỉ nhảy hướng tối đa 7.1 độ. Cùng lúc nhiều nhãn ở vùng y>5 m mất điểm: frame 10 là 14/14, so với 0/12 ở frame 9. Nghiêng về mất quan sát theo vùng cảm biến, thay vì lỗi nhãn riêng lẻ hay chỉ do vật xa. Giả thuyết khác là PRC do dữ liệu bị cắt/lọc hoặc đồng bộ sai theo vùng. Cần kiểm vùng phủ, log cảm biến và dữ liệu gốc; chưa đủ căn cứ phân biệt chắc chắn SNS với PRC."
+  },
+  {
+    "ep": "01-miss-L1414-50",
+    "root_cause": "LBL",
+    "evidence": "L1414 tồn tại 5 frame 50–54, đều không khớp dự đoán và có 0 điểm LiDAR theo support dù chỉ cách 21.34 m. Hộp giữ nguyên tâm (-21.34, -0.11) m, kích thước và hướng trong cả 5 frame, tốc độ đã bù ego 0.0 m/s; sequence không có khoảng đứt. Dấu hiệu nghiêng về hộp nhãn thừa/không được dữ liệu hỗ trợ. Tuy nhiên 0 điểm không tự chứng minh vật không tồn tại; khả năng khác là che khuất hoặc mất quan sát cục bộ. Cần kiểm cụm điểm và vật che tại vùng hộp qua các frame lân cận trước khi Minh quyết định xóa nhãn."
+  }
+]
