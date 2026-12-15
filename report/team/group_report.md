@@ -27,10 +27,10 @@ So cùng hộp, cùng frame: 245 hộp v1 khớp mà v2 sót, 0 hộp ngược l
 
 | Thao tác số | Loại | Căn cứ |
 | --- | --- | --- |
-| 5–13, 28–30 | Xóa nhãn (12) | Nhãn ảo: 9 track, 44 hộp không có điểm LiDAR, mỗi bước dịch tối đa 0,001 m, trong khi mức nhỏ nhất ở 771 track khác là 0,035 m. Căn cứ cho 3 thao tác xóa còn lại: chờ Minh bổ sung |
+| 5–13, 28–30 | Xóa nhãn (12) | Nhãn ảo: 9 track, 44 hộp không có điểm LiDAR, mỗi bước dịch tối đa 0,001 m, trong khi mức nhỏ nhất ở 771 track khác là 0,035 m. Nhãn trùng (thao tác 28–30): 3 đoạn, 17 hộp, nằm chồng lên một nhãn khác trên cùng một xe với IoU trung bình 0,92–0,94; số điểm LiDAR trong hai hộp chênh không quá 3 |
 | 1–4, 23–27 | Tách (4), gộp (5) | ID đứt hoặc hoán đổi. Ở cặp hoán ID, tổng sai lệch so với chuyển động đều là 7,7 m nếu giữ ID cũ, 0,5 m nếu đổi chéo |
 | 14–19 | Kích thước (6) | Kích thước nhảy trong track. Hai thao tác ở vật xa lấy giá trị từ các frame trước khi nhảy |
-| 20–22 | Class (3) | Chờ Minh bổ sung. Một track đã đối chiếu ở T4: hộp cỡ Car nhưng nhãn ghi Truck |
+| 20–22 | Class (3) | 3 track nhãn ghi Truck nhưng cỡ Car: trung vị dài 4,19–4,44 m, cao 1,40–1,58 m. Trung vị toàn bộ nhãn là 4,42 × 1,80 × 1,55 m ở Car và 5,99 × 2,36 × 2,43 m ở Truck. Một track đã đối chiếu độc lập ở T4 cho cùng kết quả; chưa loại trừ xe bán tải nếu không có ảnh camera |
 
 Phần chất lượng nhãn khôi phục: chờ coach trả kết quả.
 
