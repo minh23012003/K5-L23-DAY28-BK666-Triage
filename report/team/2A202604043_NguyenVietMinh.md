@@ -14,7 +14,7 @@
 
 Căn cứ sửa nhãn chỉ lấy từ điểm LiDAR, chuyển động đã bù xe thu và tính nhất quán của chính track. Dự đoán v1 và v2 không được dùng để chọn thao tác hay đặt giá trị.
 
-**Sử dụng AI.** Tôi dùng Claude Code, coach đã cho phép. Công cụ này viết script đo, đề xuất mã nguyên nhân, đề xuất thao tác sửa và soạn bản nháp báo cáo này. Các gợi ý được kiểm lại như sau:
+**Sử dụng AI.** Tôi dùng Claude Code trong T4, T5 và khi soạn báo cáo, coach đã cho phép. Các gợi ý được kiểm lại như sau:
 
 - Chạy `fixes.csv` qua hai bộ kiểm độc lập: script riêng và hàm kiểm của `error_triage.html`. Cả hai báo 0/30 dòng lỗi.
 - Áp thử 30 thao tác rồi đo lại. Không có ID nào bị trùng trong cùng frame. Ở cặp track bị hoán ID, tổng sai lệch so với chuyển động đều tại frame hoán là 7,7 m nếu giữ ID cũ và 0,5 m nếu đổi chéo.
