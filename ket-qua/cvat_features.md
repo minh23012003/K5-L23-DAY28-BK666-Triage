@@ -24,4 +24,4 @@ python -m pytest -q tests/test_track_health.py
 
 - Một con số cho thấy tác dụng: 481/1763 track (27%) bị cờ ít nhất một lỗi; chỉ 58 track (3,3%) bị từ hai cờ trở lên và nằm đầu bảng, đủ để rà trước thay vì mở cả 1763 track.
 - Lưu ý khi dùng: bảng chỉ cho biết track nghi ngờ, không nói đó là lỗi nhãn. Các cờ nhìn **nhãn tự nhất quán theo thời gian**, còn episode `size`/`yaw` của evalkit so nhãn với dự đoán v2, nên hai tập chỉ trùng một phần (cờ `size` khớp 22/207, `yaw` 9/104, `empty` 5/231 với track có episode `size`/`yaw`/`cls`). Chưa có nhãn chuẩn nên chưa thể nói bao nhiêu cờ là lỗi thật.
-- Video demo ≤ 2 phút: `[ĐIỀN]`. Khi quay, mở bảng ở terminal, không chụp hay quay BEV hoặc bản đồ nhiệt (RULES).
+- Demo: không có video; chạy trực tiếp bằng lệnh ở trên khi trình bày (không dùng ảnh BEV hay bản đồ nhiệt, theo RULES).
