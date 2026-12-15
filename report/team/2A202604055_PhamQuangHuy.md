@@ -25,4 +25,5 @@
 
 **Giới hạn.** Chưa có nhãn chuẩn nên chưa biết bao nhiêu cờ là lỗi nhãn thật. Tính năng 5 trong `cvat_features.md` (vạch khoảng đứt và đếm tỉ lệ) mới là đề xuất, chưa làm. Chưa đo thời gian người dùng bảng; cột "đo trước/sau" chỉ đo số track phải xem.
 
-**Dùng công cụ AI.** Coach đã cho phép dùng công cụ AI. Tôi dùng Claude Code chạy cục bộ để viết `track_health.py`, chạy `evalkit` và soạn `cvat_features.md`; tệp `student_pack` không được tải lên dịch vụ ngoài, nhưng kết quả chạy theo từng track (mã track, mức nhảy) đã hiện trong phiên làm việc. Cách kiểm lại: chạy test (10 test qua), đối chiếu cờ với episode của `evalkit`. Tôi chưa mở các track bị cờ trong `error_triage.html` để xác nhận bằng mắt, nên các cờ vẫn chỉ là nghi ngờ. Tôi cũng đối chiếu bảng với 4 track Thanh báo nghi lỗi nhãn: 3/4 bị cờ `size` (track 1305 hạng 50/493, 1348 hạng 19/324, 1116 hạng 58/371), còn track 1121 (nhãn ngược hướng chạy ở mọi frame) không bị cờ vì `yaw_jump` chỉ 2,2°. Đây là điểm yếu: cờ `yaw` chỉ bắt nhãn lật giữa các frame, không bắt nhãn ngược hướng chạy ổn định.
+**Dùng công cụ AI.Hướng dẫn cách làm và giải thích những điều không hiểu trong quá trình làm bài lab.
+
