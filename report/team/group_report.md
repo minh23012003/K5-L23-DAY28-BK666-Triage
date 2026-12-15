@@ -12,12 +12,12 @@ Recall gộp v1 = 83,4% (5683/6816), v2 = 79,8% (5438/6816). Chênh lệch = −
 
 | Nguyên nhân | Số episode trong mẫu v2 | Số đã phân loại dùng làm mẫu số |
 | --- | --- | --- |
-| MDL | 9 | 20 |
-| LBL | 5 | 20 |
-| SNS | 4 | 20 |
-| PRC | 2 | 20 |
+| MDL | 15 | 40 |
+| LBL | 11 | 40 |
+| SNS | 9 | 40 |
+| PRC | 5 | 40 |
 
-**Số tạm: mới có phần của Dương và Minh (20/40), chờ bản gộp của Trần Anh.** Mẫu ưu tiên `id`, `cls`, `yaw`, `size` (tối đa 24/40) và chỉ lấy từ v2, nên các tỉ lệ này không phải tỉ lệ nguyên nhân của mức giảm recall.
+Đã phân loại đủ 40/40 episode. Mẫu ưu tiên `id`, `cls`, `yaw`, `size` (tối đa 24/40) và chỉ lấy từ v2, nên các tỉ lệ này không phải tỉ lệ nguyên nhân của mức giảm recall.
 
 So cùng hộp, cùng frame: 245 hộp v1 khớp mà v2 sót, 0 hộp ngược lại, 1133 hộp cả hai cùng sót. Hai bản dùng chung nhãn và LiDAR, nên nhóm quy phần giảm 245 hộp chủ yếu cho mô hình. Giả định: lỗi nhãn và cảm biến tác động như nhau lên hai bản. Nhóm chưa mở từng hộp trong 245 hộp để kiểm giả định này.
 
