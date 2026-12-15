@@ -1,0 +1,52 @@
+[
+  {
+    "ep": "05-cls-L1181-6",
+    "root_cause": "MDL",
+    "evidence": "v2 gán Truck cho vật nhãn Car ở 10 frame (f6–f16). Hộp nhãn dài×rộng×cao trung bình 4,33×1,79×1,52 m, hộp v2 4,33×1,78×1,52 m: cả hai đều cỡ Car (trung vị nhãn Car 4,42×1,80×1,55 m; Truck 5,99×2,36×2,43 m), nên class nhãn hợp lý. v1 khớp 10/10 frame này và không nhầm class ở frame nào. Không phải SNS: trung vị 83 điểm LiDAR trong hộp (nhỏ nhất 15), cách xe 32,9 m; không sát khoảng đứt. Bề rộng nhãn có thay đổi trong track, nhưng không đủ để đổi sang Truck."
+  },
+  {
+    "ep": "01-cls-L1116-0",
+    "root_cause": "LBL",
+    "evidence": "Nhãn ghi Truck nhưng hộp nhãn chỉ 4,20×1,82×1,53 m, sát cỡ Car (trung vị 4,42×1,80×1,55 m) và thấp hơn nhiều so với Truck (5,99×2,36×2,43 m). Class nhãn giữ sai suốt 9 frame (f0–f8). v1 cũng đọc khác class nhãn ở 9/9 frame, phù hợp với giả thuyết nhãn sai, nhưng căn cứ chính là kích thước. Không phải SNS: trung vị 157 điểm LiDAR trong hộp (nhỏ nhất 44), cách xe 25,2 m; không sát khoảng đứt. Còn khả năng là bán tải (guideline xếp vào Truck); phân biệt bằng ảnh camera."
+  },
+  {
+    "ep": "02-yaw-L1251-24",
+    "root_cause": "MDL",
+    "evidence": "v2 lệch hướng hơn 90° so với nhãn Pedestrian ở 2 frame (f24–f25). Hướng nhãn ổn định: nhảy lớn nhất 5,0° giữa hai frame liền kề. v1 khớp 2/2 frame này và không lệch hướng ở frame nào. Không phải SNS: trung vị 172 điểm LiDAR trong hộp (nhỏ nhất 109), cách xe 11,0 m; không sát khoảng đứt. Còn khả năng nhãn và v1 cùng sai hướng; phân biệt bằng hướng di chuyển đã bù chuyển động xe thu (tốc độ track 1,3 m/s)."
+  },
+  {
+    "ep": "05-id-P20280-27",
+    "root_cause": "MDL",
+    "evidence": "Ở f27, hai track v2 đổi chéo cho nhau: track v2 này chuyển từ một vật nhãn sang vật nhãn khác, còn track v2 kia nhận lại vật cũ. v1 giữ nguyên ID trên cả 2 vật nhãn qua cùng hai frame f26–f27, nên ID nhãn nhất quán và v2 là bên hoán ID. Không phải SNS: trung vị 260 điểm LiDAR trong hộp (nhỏ nhất 260), cách xe 30,0 m. Có sát khoảng đứt nên PRC còn khả năng, nhưng v1 dùng cùng dữ liệu mà không đổi ID. Track quá ngắn trước f27 để kiểm bằng vận tốc; phân biệt thêm bằng ảnh camera ở hai frame này."
+  },
+  {
+    "ep": "01-id-P20210-38",
+    "root_cause": "LBL",
+    "evidence": "ID nhãn đổi ở f38 trong khi track v2 giữ một ID; hai track nhãn hoán ID cho nhau tại frame này. Kiểm bằng chuyển động đã bù xe thu: nếu theo ID nhãn, vị trí ở f38 lệch 4,1 m và 3,6 m so với chuyển động đều, còn đường đi liền mạch qua hai nhãn chỉ lệch 0,5 m. v1 cũng thấy ID nhãn đổi ở cả 2 track. Không phải SNS: trung vị 49 điểm LiDAR trong hộp (nhỏ nhất 49), cách xe 29,5 m; không sát khoảng đứt."
+  },
+  {
+    "ep": "04-id-L1259-25",
+    "root_cause": "MDL",
+    "evidence": "v2 bỏ sót Pedestrian này 4 frame liền trước f25 rồi cấp ID mới. Trong đó 3/4 frame hộp nhãn vẫn có 52–144 điểm và v1 vẫn khớp 3/4 frame, nên mất dấu bắt đầu khi dữ liệu còn đủ. v1 giữ nguyên ID qua cả đoạn. Frame cuối của đoạn chỉ có 0 điểm nên SNS có thể góp một phần. Nhãn giữ một ID, bước dịch tại chỗ đổi 0,06 m/frame; cách xe 44,9 m; không sát khoảng đứt."
+  },
+  {
+    "ep": "03-miss-L1337-39",
+    "root_cause": "SNS",
+    "evidence": "Hộp nhãn có 0 điểm ở 12/14 frame của đoạn bỏ sót (f39–f53). Trên dữ liệu BEV, cả dải góc ±4° quanh hướng tới vật không có điểm nào ở 12/14 frame, trong khi toàn frame vẫn có trung vị 3000 điểm: mất điểm theo hướng, không riêng ở vật. v1 cũng bỏ sót 14/14 frame. Ngoài đoạn này, cùng track có trung vị 15 điểm và v2 khớp 7/7 frame, nên vật có thật. Cách xe 32,7 m; không sát khoảng đứt. Hướng nhãn có nhảy 179,1° trong vùng này, là nghi vấn LBL phụ nhưng không giải thích được việc mất điểm."
+  },
+  {
+    "ep": "05-miss-L1489-42",
+    "root_cause": "SNS",
+    "evidence": "Hộp nhãn có 0 điểm ở 4/4 frame của đoạn bỏ sót (f42–f45). Trên dữ liệu BEV, cả dải góc ±4° quanh hướng tới vật không có điểm nào ở 4/4 frame, trong khi toàn frame vẫn có trung vị 3000 điểm: mất điểm theo hướng, không riêng ở vật. v1 cũng bỏ sót 4/4 frame. Ngoài đoạn này, cùng track có trung vị 1465 điểm và v2 khớp 3/3 frame, nên vật có thật. Cách xe 20,8 m; không sát khoảng đứt."
+  },
+  {
+    "ep": "04-miss-L1247-17",
+    "root_cause": "SNS",
+    "evidence": "Vật ở xa 63,9 m, hộp nhãn chỉ có trung vị 7 điểm (nhỏ nhất 5) ở 4 frame (f17–f22) bị bỏ sót. v1 cũng bỏ sót 4/4 frame, nên không phải lỗi riêng của v2. Phát hiện chập chờn quanh ngưỡng ít điểm: v2 chỉ khớp 2/6 frame của track. Nhãn ổn định: nhảy diện tích lớn nhất 0,31 m². Không sát khoảng đứt. Còn khả năng MDL là điểm yếu chung của hai bản với vật xa; phân biệt bằng recall các hộp cùng mức điểm (nhóm đo dưới 8 điểm: v1 73/888, v2 71/888)."
+  },
+  {
+    "ep": "03-miss-L1244-21",
+    "root_cause": "PRC",
+    "evidence": "Bỏ sót 3 frame (f21–f23) nằm trong đoạn f22–f30 của sequence_03, ngay sau khoảng đứt f21, nơi nhãn lệch 1 frame so với dữ liệu: chỉ 9/118 hộp nhãn khớp dự đoán v2 cùng frame, nhưng 109/118 khớp dự đoán ở frame kế tiếp. v1 cũng vậy (9/118 và 110/118) và bỏ sót 3/3 frame của mục này. Hộp có trung vị 0 điểm, nhưng số điểm đo tại hộp đã lệch frame nên không dùng để kết luận SNS. Giới hạn: track chỉ dài 3 frame."
+  }
+]
