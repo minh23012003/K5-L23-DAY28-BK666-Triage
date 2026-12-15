@@ -157,7 +157,7 @@ for k, (short, side, tids, frames, sign, priority, proposal, check) in enumerate
 
 csvpath=OUT/'ban-giao-Minh_TranAnh.csv'
 with csvpath.open('w',encoding='utf-8-sig',newline='') as f:
-    w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+    w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n");w.writeheader();w.writerows(rows)
 (OUT/'bang-chung-do-luong.json').write_text(json.dumps(details,ensure_ascii=False,indent=2)+'\n')
 (OUT/'ung-vien-tu-dong.json').write_text(json.dumps(flags,ensure_ascii=False,indent=2)+'\n')
 
